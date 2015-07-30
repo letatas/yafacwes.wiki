@@ -4,12 +4,12 @@ CoreState file is a dump of the entire core state at a given time. Contents must
 ### v 0.1 Format
 
 ```
-EV:x,y,d
-NEXT:n
--
-i i i i i i
-i i i i i i
-i i i i i i
+core_state ::= execution_vector { execution_vector } next_execution_vector core_state_matrix;
+execution_vector ::= "EV:" number "," number "," direction "\n";
+direction ::= "N" | "E" | "S" | "W";
+next_execution_vector ::= "NEXT:" number "\n";
+core_state_matrix ::= "-\n" core_state_line { core_state_line };
+core_state_line ::= number { number } "\n";
 ```
 
 ### v 0.2 Format
@@ -17,14 +17,11 @@ i i i i i i
 v 0.2 format is based on v 0.1, allowing to add instructionColor information to core state and to execution vectors.
 
 ```
-EV:x,y,d,c
-NEXT:n
--
-i i i i i i
-i i i i i i
-i i i i i i
--
-c c c c c c
-c c c c c c
-c c c c c c
+core_state ::= execution_vector { execution_vector } next_execution_vector core_state_matrix core_colors_matrix;
+execution_vector ::= "EV:" number "," number "," direction "," number "\n";
+direction ::= "N" | "E" | "S" | "W";
+next_execution_vector ::= "NEXT:" number "\n";
+core_state_matrix ::= "-\n" core_state_line { core_state_line };
+core_colors_matrix ::= "-\n" core_state_line { core_state_line };
+core_state_line ::= number { number } "\n";
 ```
