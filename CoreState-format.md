@@ -15,10 +15,10 @@ stack_item ::= "|" parametrized_value;
 parametrized_value ::= number parameter;
 parameter ::= ""
            |  "{" parameter_value "}";
-parameter_value ::= position_parameter | position_parameter_array;
+parameter_value ::= position_parameter | parameter_array;
 position_parameter ::= "(" number "," number ")";
-position_parameter_array ::= "[" position_parameter { position_parameter_array_element } "]";
-position_parameter_array_element ::= "," position_parameter;
+parameter_array ::= "[" parameter_value { parameter_array_element } "]";
+parameter_array_element ::= "," parameter_value;
 next_execution_vector ::= "NEXT:" number "\n";
 core_state_matrix ::= "-\n" core_state_line { core_state_line };
 core_colors_matrix ::= "-\n" core_state_line { core_state_line };
